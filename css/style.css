@@ -1,0 +1,48 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(215deg, #000 0 12%, transparent 34%),
+    radial-gradient(circle at 45% 50%, #252838, #171924 55%, #0f1017);
+  font-family: Outfit, "Century Gothic", "Segoe UI", sans-serif;
+}
+.blob-btn {
+  position: relative;
+  width: min(440px, 94vw);
+  aspect-ratio: 440 / 280;
+  border: 0;
+  background: none;
+  cursor: default;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .35s cubic-bezier(.3, 1.8, .5, 1), filter .35s;
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .55));
+}
+svg { width: 100%; height: 100%; overflow: visible; display: block; }
+/* only the blob itself is clickable, not the empty box around it */
+.blob-btn { pointer-events: none; }
+svg g { pointer-events: visiblePainted; cursor: pointer; }
+.edge { fill: none; stroke: #020d33; stroke-width: 18; opacity: .55; filter: blur(5px); }
+.ripple { fill: #9fd0ff; opacity: 0; pointer-events: none; }
+.label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(28px, 8.5vw, 40px);
+  font-weight: 600;
+  background: linear-gradient(#fff 35%, #a9c6f2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: letter-spacing .3s;
+}
+.blob-btn:hover { transform: scale(1.05); filter: drop-shadow(0 20px 28px rgba(10, 80, 210, .45)); }
+.blob-btn:hover .label { letter-spacing: .04em; }
+.blob-btn:active, .blob-btn.pressing { transform: scale(.94); transition-duration: .1s; }
+.blob-btn[aria-pressed="true"] { filter: drop-shadow(0 0 26px rgba(45, 140, 255, .85)) brightness(1.15); }
+.blob-btn:focus-visible { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 18px #2d8cff); }
+@media (prefers-reduced-motion: reduce) { .blob-btn { transition: none; } }

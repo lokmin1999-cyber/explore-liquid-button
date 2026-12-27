@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore — Liquid Button</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <button class="blob-btn" type="button" aria-pressed="false">
+    <svg viewBox="0 0 440 280" aria-hidden="true">
+      <defs>
+        <clipPath id="clip"><path class="shape"/></clipPath>
+        <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1263c9"/>
+          <stop offset=".5" stop-color="#0b3f9e"/>
+          <stop offset="1" stop-color="#061f5c"/>
+        </linearGradient>
+        <!-- horizontal brush strokes -->
+        <filter id="dark" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".007 .09" numOctaves="4" seed="8"/>
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 .03  0 0 0 0 .18  3.2 0 0 0 -1.35"/>
+        </filter>
+        <filter id="light" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".012 .18" numOctaves="3" seed="21"/>
+          <feColorMatrix values="0 0 0 0 .15  0 0 0 0 .55  0 0 0 0 1  2.6 0 0 0 -1.35"/>
+        </filter>
+      </defs>
+      <g clip-path="url(#clip)">
+        <rect width="440" height="280" fill="url(#base)"/>
+        <rect width="440" height="280" filter="url(#dark)"/>
+        <rect width="440" height="280" filter="url(#light)"/>
+        <path class="shape edge"/>
+        <circle class="ripple" r="0"/>
+      </g>
+    </svg>
+    <span class="label">Explore</span>
+  </button>
+</main>
+<script src="js/script.js"></script>
+</body>
+</html>
